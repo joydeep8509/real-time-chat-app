@@ -1,19 +1,13 @@
 import { memo } from "react";
 import styles from "./TypingIndicator.module.css";
 
-interface TypingIndicatorProps {
-  typingUsers: string[];
-}
-
-function formatTypingLabel(users: string[]): string {
+function formatTypingLabel(users) {
   if (users.length === 1) return `${users[0]} is typing...`;
   if (users.length === 2) return `${users[0]} and ${users[1]} are typing...`;
   return `${users[0]}, ${users[1]} and ${users.length - 2} others are typing...`;
 }
 
-export const TypingIndicator = memo(function TypingIndicator({
-  typingUsers,
-}: TypingIndicatorProps) {
+export const TypingIndicator = memo(function TypingIndicator({ typingUsers }) {
   if (typingUsers.length === 0) {
     return <div className={styles.container} aria-hidden="true" />;
   }
