@@ -1,0 +1,21 @@
+.banner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 7px 16px;
+  font-size: 0.82rem;
+  font-weight: 500;
+}
+
+.connecting {
+  background: var(--color-warning-soft);
+  color: var(--color-warning);
+  border-bottom: 1px solid #fde68a;
+}
+
+.disconnected {
+  background: var(--color-danger-soft);
+  color: var(--color-danger);
+  border-bottom: 1px solid #fecaca;
+}

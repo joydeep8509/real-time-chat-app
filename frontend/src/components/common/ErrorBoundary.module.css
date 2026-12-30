@@ -1,0 +1,43 @@
+.wrapper {
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: var(--color-bg-app);
+}
+
+.card {
+  max-width: 420px;
+  width: 100%;
+  background: var(--color-bg-panel);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  box-shadow: var(--shadow-md);
+  text-align: center;
+}
+
+.title {
+  margin: 0 0 8px;
+  font-size: 1.25rem;
+}
+
+.message {
+  margin: 0 0 20px;
+  color: var(--color-text-secondary);
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+.reloadBtn {
+  border: none;
+  background: var(--color-accent);
+  color: var(--color-text-inverse);
+  padding: 10px 20px;
+  border-radius: var(--radius-pill);
+  font-weight: 600;
+}
+
+.reloadBtn:hover {
+  background: var(--color-accent-hover);
+}

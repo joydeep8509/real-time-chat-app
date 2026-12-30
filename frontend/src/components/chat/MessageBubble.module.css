@@ -1,0 +1,236 @@
+.row {
+  display: flex;
+  margin-bottom: 6px;
+}
+
+.rowOwn {
+  justify-content: flex-end;
+}
+
+.rowOther {
+  justify-content: flex-start;
+}
+
+.bubble {
+  max-width: min(72%, 560px);
+  padding: 8px 12px 7px;
+  border-radius: 12px;
+  box-shadow: var(--shadow-sm);
+  word-wrap: break-word;
+  overflow-wrap: anywhere;
+  position: relative;
+}
+
+.bubbleOwn {
+  background: var(--color-bubble-out);
+  border-top-right-radius: 3px;
+}
+
+.bubbleOther {
+  background: var(--color-bubble-in);
+  border-top-left-radius: 3px;
+}
+
+.topRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 3px;
+}
+
+.sender {
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.actionGroup {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.bubble:hover .actionGroup,
+.actionGroup:focus-within,
+.actionGroupVisible {
+  opacity: 1;
+}
+
+.actionBtn {
+  border: none;
+  background: transparent;
+  color: var(--color-text-muted);
+  padding: 3px 6px;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 0.72rem;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.actionBtn:hover {
+  background: rgba(17, 27, 33, 0.08);
+  color: var(--color-text-primary);
+}
+
+.deleteBtn:hover {
+  background: var(--color-danger-soft);
+  color: var(--color-danger);
+}
+
+.confirmDelete {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.72rem;
+  color: var(--color-danger);
+  font-weight: 600;
+}
+
+.confirmYesBtn,
+.confirmNoBtn {
+  border: none;
+  padding: 2px 7px;
+  border-radius: 5px;
+  font-size: 0.71rem;
+  font-weight: 600;
+}
+
+.confirmYesBtn {
+  background: var(--color-danger);
+  color: #ffffff;
+}
+
+.confirmNoBtn {
+  background: rgba(17, 27, 33, 0.08);
+  color: var(--color-text-primary);
+}
+
+.imageBtn {
+  border: none;
+  padding: 0;
+  margin: 2px 0 6px;
+  background: transparent;
+  display: block;
+  width: 100%;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.image {
+  display: block;
+  max-width: 100%;
+  max-height: 300px;
+  width: auto;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.body {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  color: var(--color-text-primary);
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  margin-top: 4px;
+  font-size: 0.69rem;
+  color: var(--color-text-muted);
+}
+
+.editedTag {
+  font-style: italic;
+}
+
+.editForm {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: min(260px, 72vw);
+}
+
+.editTextarea {
+  width: 100%;
+  min-height: 60px;
+  padding: 8px 10px;
+  border: 1px solid var(--color-accent);
+  border-radius: 8px;
+  background: var(--color-bg-panel);
+  font-size: 0.9rem;
+  line-height: 1.4;
+  resize: vertical;
+  outline: none;
+}
+
+.editError {
+  margin: 0;
+  font-size: 0.76rem;
+  color: var(--color-danger);
+}
+
+.editActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.editCancelBtn,
+.editSaveBtn {
+  border: none;
+  padding: 5px 10px;
+  border-radius: 6px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.editCancelBtn {
+  background: rgba(17, 27, 33, 0.08);
+  color: var(--color-text-primary);
+}
+
+.editSaveBtn {
+  background: var(--color-accent);
+  color: var(--color-text-inverse);
+}
+
+.editSaveBtn:hover:not(:disabled) {
+  background: var(--color-accent-hover);
+}
+
+.systemRow {
+  display: flex;
+  justify-content: center;
+  margin: 10px 0;
+}
+
+.systemPill {
+  background: var(--color-bubble-system);
+  color: var(--color-text-secondary);
+  font-size: 0.77rem;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-sm);
+}
+
+@media (max-width: 640px) {
+  .bubble {
+    max-width: 86%;
+  }
+
+  /* Touch devices don't hover: keep edit/delete actions subtly visible */
+  .actionGroup {
+    opacity: 0.88;
+  }
+}
